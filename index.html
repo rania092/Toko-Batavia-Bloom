@@ -4,148 +4,205 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Batavia Bloom Store</title>
+
 <style>
-    /* Menambahkan smooth scroll agar perpindahan halaman halus */
-    html {
-        scroll-behavior: smooth;
-    }
+html {
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
 
-    body {
-        margin: 0;
-        font-family: 'Poppins', sans-serif;
-        background-color: #f5f0e6;
-        color: #4b2e2e;
-    }
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #f5f0e6, #fffaf3);
+    color: #4b2e2e;
+}
 
-    header {
-        background-color: #6b3e26;
-        color: white;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 50px;
-        position: sticky; /* Menu tetap di atas saat di-scroll */
-        top: 0;
-        z-index: 1000;
-    }
+header {
+    background: linear-gradient(135deg, #6b3e26, #8b5e3c);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
 
-    header h1 {
-        margin: 0;
-        font-size: 22px;
-        letter-spacing: 1px;
-    }
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        margin-left: 20px;
-        font-weight: 500;
-    }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
 
-    nav a:hover {
-        color: #ffd700;
-    }
+nav a:hover {
+    color: #ffd700;
+    transform: scale(1.1);
+}
 
-    .hero {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 80px 60px;
-        background: linear-gradient(135deg, #f5f0e6, #e6d3b3);
-    }
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    background: linear-gradient(135deg, #f5f0e6, #e6d3b3);
+}
 
-    .hero-text {
-        max-width: 50%;
-    }
+.hero-text {
+    max-width: 50%;
+}
 
-    .hero-text h2 {
-        font-size: 40px;
-        color: #8b0000;
-        margin-bottom: 10px;
-    }
+.hero-text h2 {
+    font-size: 40px;
+    color: #8b0000;
+    margin-bottom: 10px;
+}
 
-    /* Bagian Gambar Lingkaran Besar */
-    .hero-image {
-        width: 350px;
-        height: 350px;
-        border-radius: 50%;
-        /* GANTI 'hero.jpg' dengan nama file foto utamamu */
-        background: url('logokel.jpg') center/cover no-repeat, #ccc; 
-        border: 8px solid #6b3e26;
-    }
+.hero-text p {
+    font-size: 18px;
+    color: #5a3a2a;
+}
 
-    .section {
-        padding: 80px 50px;
-        text-align: center;
-    }
+.hero-image {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: url('logokel.jpg') center/cover no-repeat;
+    border: 8px solid #6b3e26;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
 
-    .section h3 {
-        font-size: 28px;
-        color: #6b3e26;
-        margin-bottom: 30px;
-    }
+.section {
+    padding: 70px 40px;
+    text-align: center;
+}
 
-    .menu {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        flex-wrap: wrap;
-    }
+.section h3 {
+    font-size: 30px;
+    color: #6b3e26;
+    margin-bottom: 20px;
+}
 
-    .card {
-        background-color: white;
-        padding: 20px;
-        border-radius: 15px;
-        width: 280px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        transition: 0.3s;
-    }
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
 
-    .card:hover {
-        transform: translateY(-10px);
-    }
+.card {
+    background: white;
+    width: 260px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
 
-    /* Style untuk gambar di dalam kartu menu */
-    .card img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 10px;
-        margin-bottom: 15px;
-    }
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
 
-    .card h4 {
-        margin: 10px 0;
-        color: #8b0000;
-        font-size: 20px;
-    }
+.card img {
+    width: 100%;
+    border-radius: 12px;
+}
 
-    .toppings span {
-        display: inline-block;
-        background-color: #2e8b57;
-        color: white;
-        padding: 8px 15px;
-        border-radius: 20px;
-        margin: 5px;
-        font-size: 14px;
-    }
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #6b3e26, #8b5e3c);
+    color: white;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-    footer {
-        background-color: #6b3e26;
-        color: white;
-        text-align: center;
-        padding: 40px 20px;
-        margin-top: 50px;
-    }
+button:hover {
+    background: #4b2e2e;
+}
 
-    footer::before {
-        content: "🎭 🎨";
-        display: block;
-        font-size: 30px;
-        margin-bottom: 10px;
-    }
+.cart-icon {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: #6b3e26;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.cart-modal, #toppingModal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+}
+
+.cart-box, .topping-box {
+    background: white;
+    width: 320px;
+    margin: 120px auto;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    animation: pop 0.3s ease;
+}
+.cart-box button:first-of-type {
+    margin-top: 15px;
+}
+
+@keyframes pop {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+footer {
+    background: #6b3e26;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    margin-top: 50px;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+}
+.hero-image {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid #6b3e26;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -161,59 +218,164 @@
 <section class="hero" id="beranda">
     <div class="hero-text">
         <h2>Cita Rasa Legendaris, Harga Manis</h2>
-        <p>Nikmati kelezatan makanan khas Betawi yang autentik, dibuat dengan resep tradisional dan cita rasa yang menggugah selera. Setiap gigitan membawa kenangan manis budaya Betawi.</p>
+        <p>Nikmati kelezatan makanan khas Betawi.</p>
     </div>
-    <div class="hero-image">
-        </div>
+    <div class="hero-image"><img src="logo.jpeg"></div>
 </section>
 
-<section class="section" id="produk">
-    <h3>Menu Spesial</h3>
-    <div class="menu">
-        <div class="card">
-            <a href="https://wa.me/62895321763235?text=Halo, Pesan Ketan Susu Lumer Rp 10.000" target="_blank">
-                <img src="ketan.png" alt="Ketan Susu">
-            </a>
-            <h4>Ketan Susu Lumer</h4>
-            <p><strong>Rp 10.000</strong></p>
-            <p>Ketan lembut berpadu susu kental manis yang lumer di mulut.</p>
-        </div>
+<div class="cart-icon" onclick="toggleCart()">
+    🛒 <span id="cartCount">0</span>
+</div>
 
-        <div class="card">
-            <a href="https://wa.me/62895321763235?text=Halo, Pesan Es Doger Seger Rp 7.000" target="_blank">
-                <img src="doger.png" alt="Es Doger">
-            </a>
-            <h4>Es Doger Seger</h4>
-            <p><strong>Rp 7.000</strong></p>
-            <p>Minuman segar warna pink dengan topping khas yang manis dan menyegarkan.</p>
-        </div>
+<div class="menu">
+
+    <div class="card">
+        <img src="ketan.png">
+        <h3>Ketan Susu Lumer</h3>
+        <p>Rp 10.000</p>
+        <button onclick="selectProduct('Ketan Susu Lumer', 10000, true)">
+    Tambah ke Keranjang
+</button>
     </div>
 
-    <h3 style="margin-top: 50px;">Pilihan Topping Premium</h3>
-    <div class="toppings">
-        <span>Matcha</span>
-        <span>Milo</span>
-        <span>Regal</span>
-        <span>Keju</span>
-        <span>Oreo</span>
+    <div class="card">
+        <img src="doger.png">
+        <h3>Es Doger Seger</h3>
+        <p>Rp 7.000</p>
+       <button onclick="selectProduct('Es Doger Seger', 7000, false)">
+    Tambah ke Keranjang
+</button>
     </div>
-</section>
 
-<section class="section" id="tentang" style="background-color: #fff;">
+</div>
+
+<div class="cart-modal" id="cartModal">
+    <div class="cart-box">
+
+        <h2>Keranjang</h2>
+
+        <div id="cartItems"></div>
+
+        <h3>Total: Rp <span id="cartTotal">0</span></h3>
+
+        <button onclick="checkout()">Checkout WhatsApp</button>
+        <button onclick="toggleCart()">Tutup</button>
+
+    </div>
+</div>
+
+<div id="toppingModal">
+    <div class="topping-box">
+        <h3>Pilih Topping (+Rp 3000)</h3>
+
+        <button onclick="addWithTopping('Matcha')">Matcha</button>
+        <button onclick="addWithTopping('Milo')">Milo</button>
+        <button onclick="addWithTopping('Keju')">Keju</button>
+        <button onclick="addWithTopping('Oreo')">Oreo</button>
+        <button onclick="addWithTopping('Tanpa Topping')">Tanpa Topping</button>
+
+        <br><br>
+        <button onclick="closeTopping()">Batal</button>
+    </div>
+</div>
+
+<script>
+let cart = [];
+let tempProduct = null;
+
+function selectProduct(name, price, useTopping) {
+    tempProduct = {name, price};
+
+    if (useTopping) {
+        document.getElementById("toppingModal").style.display = "block";
+    } 
+    else {
+        cart.push({name, price});
+        updateCart();
+    }
+}
+
+function addWithTopping(topping) {
+    let price = tempProduct.price;
+
+    if (topping !== "Tanpa Topping") {
+        price += 3000;
+    }
+
+    let name = tempProduct.name + " + " + topping;
+
+    cart.push({name, price});
+    updateCart();
+
+    closeTopping();
+}
+
+function closeTopping() {
+    document.getElementById("toppingModal").style.display = "none";
+}
+
+function updateCart() {
+    let cartItems = document.getElementById("cartItems");
+    let cartCount = document.getElementById("cartCount");
+    let cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+        total += item.price;
+
+        cartItems.innerHTML += `
+            <p>
+                ${item.name} - Rp ${item.price}
+                <button onclick="removeItem(${i})">❌</button>
+            </p>
+        `;
+    });
+
+    cartCount.innerText = cart.length;
+    cartTotal.innerText = total;
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    let m = document.getElementById("cartModal");
+    m.style.display = m.style.display === "block" ? "none" : "block";
+}
+
+function checkout() {
+    let msg = "Halo saya mau pesan:\n";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        // bersihkan karakter aneh
+        let cleanName = item.name.replace(/\*/g, "");
+
+        msg += "- " + cleanName + " Rp " + item.price + "\n";
+        total += item.price;
+    });
+
+    msg += "\nTotal: Rp " + total;
+
+    let url = "https://wa.me/62895321763235?text=" + encodeURIComponent(msg);
+
+    window.open(url, "_blank");
+}
+</script>
+<section class="section" id="tentang">
     <h3>Tentang Kami</h3>
-    <p style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
-        Batavia Bloom Store adalah usaha kuliner siswa SMK Negeri 22 Jakarta yang melestarikan jajanan tradisional Betawi dengan sentuhan modern. Kami berkomitmen menyajikan kualitas terbaik dengan harga yang bersahabat bagi kantong pelajar.
-    </p>
+    <p>Batavia Bloom Store adalah usaha kuliner siswa SMK Negeri 22 Jakarta.</p>
 </section>
 
 <footer id="kontak">
     <h3>Hubungi Kami</h3>
-    <p>Lokasi: SMK Negeri 22 Jakarta</p>
-    <p>Instagram: <a href="https://instagram.com/bataviabloom_store" style="color: #ffd700; text-decoration: none;">@bataviabloom_store</a></p>
-    <p>WhatsApp: +62 895 3217 63235</p>
-    <br>
-    <p>&copy; 2026 Batavia Bloom Store. All Rights Reserved.</p>
+    <p id="#kontak">WhatsApp: 0895-3217-63235</p>
+    <p>&copy; 2026 Batavia Bloom Store</p>
 </footer>
-
 </body>
 </html>
