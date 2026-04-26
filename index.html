@@ -266,7 +266,7 @@ footer h3 {
 
 <div id="toppingModal">
     <div class="topping-box">
-        <h3>Pilih Topping (+Rp 3000)</h3>
+        <h3>Pilih Topping (+Rp 2000)</h3>
 
         <button onclick="addWithTopping('Matcha')">Matcha</button>
         <button onclick="addWithTopping('Milo')">Milo</button>
@@ -299,7 +299,7 @@ function addWithTopping(topping) {
     let price = tempProduct.price;
 
     if (topping !== "Tanpa Topping") {
-        price += 3000;
+        price += 2000;
     }
 
     let name = tempProduct.name + " + " + topping;
